@@ -5,9 +5,9 @@ Nieoficjalny, samodzielny prototyp gry przeglądarkowej inspirowany obroną alei
 
 ### Jak otworzyć
 
-Odwiedź stronę gry: https://natanturek16-arch.github.io/PVZ-HAHA/
+GitHub Pages nie jest jeszcze włączone dla repozytorium. Aby opublikować stronę, otwórz **Settings → Pages** i w sekcji **Build and deployment** wybierz **Deploy from a branch**, gałąź **main**, katalog **/(root)**, a następnie kliknij **Save**. Po opublikowaniu strona będzie dostępna pod adresem: https://natanturek16-arch.github.io/PVZ-HAHA/
 
-Możesz też pobrać repozytorium i otworzyć `index.html` w przeglądarce. Kliknij **Otwórz grę**, aby rozpocząć. Gra nie wymaga instalacji ani zewnętrznych grafik.
+Możesz też kliknąć **Code → Download ZIP**, rozpakować pliki i otworzyć `index.html` w przeglądarce. Kliknij **Otwórz grę**, aby rozpocząć. Gra nie wymaga instalacji ani zewnętrznych grafik.
 
 ---
 
@@ -15,6 +15,6 @@ An unofficial, standalone browser-game prototype inspired by defending lanes fro
 
 ### How to open
 
-Visit the game website: https://natanturek16-arch.github.io/PVZ-HAHA/
+GitHub Pages is not enabled for this repository yet. To publish the site, open **Settings → Pages** and under **Build and deployment** choose **Deploy from a branch**, branch **main**, folder **/(root)**, then click **Save**. After publication, the website will be available at: https://natanturek16-arch.github.io/PVZ-HAHA/
 
-You can also download the repository and open `index.html` in a browser. Click **Open the game** to play. No installation or external images required.
+You can also click **Code → Download ZIP**, extract the files, and open `index.html` in a browser. Click **Open the game** to play. No installation or external images required.
