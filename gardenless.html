@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174f36">
+  <title>PVZ 2 GARDENLESS fan — gra</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f8f5dc;
+      --muted: #d4d8b2;
+      --leaf: #b9e769;
+      --deep: #123d2d;
+      --panel: rgba(16, 48, 37, .92);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(194, 237, 129, .25), transparent 55%),
+        linear-gradient(160deg, #153f30 0%, #102e29 55%, #0d2423 100%);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    }
+    button { font: inherit; }
+    .page { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 22px 0 34px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 19px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { font-size: 38px; filter: drop-shadow(0 4px 0 #09271e); }
+    h1 { margin: 0; font-size: clamp(20px, 4vw, 31px); letter-spacing: .02em; }
+    .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .badge { border: 1px solid #a4d45d66; color: var(--leaf); border-radius: 99px; padding: 8px 13px; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 2px 15px; }
+    .intro h2 { margin: 0 0 4px; font-size: clamp(19px, 3vw, 25px); }
+    .intro p { margin: 0; color: var(--muted); font-size: 14px; }
+    .game { overflow: hidden; border: 1px solid #b9e76955; border-radius: 18px; background: var(--panel); box-shadow: 0 20px 60px #061b18a8, inset 0 1px #ffffff12; }
+    .toolbar { display: flex; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid #d7eaa022; background: #0b2a24; }
+    .sun-counter { display: flex; align-items: center; gap: 8px; min-width: 105px; padding: 8px 12px; border-radius: 11px; background: #f5d9671c; font-weight: 900; color: #ffe986; }
+    .sun-icon { font-size: 22px; }
+    .seed-bank { display: flex; flex: 1; gap: 8px; overflow-x: auto; }
+    .seed { display: flex; align-items: center; gap: 8px; min-width: 133px; padding: 7px 10px; border: 1px solid #d8e8bc33; border-radius: 11px; color: var(--ink); background: #ffffff0b; cursor: pointer; text-align: left; transition: .15s ease; }
+    .seed:hover:not(:disabled), .seed.selected { border-color: var(--leaf); background: #a7dc4c24; transform: translateY(-1px); }
+    .seed:disabled { opacity: .42; cursor: not-allowed; }
+    .seed-emoji { font-size: 26px; }
+    .seed-name { display: block; font-size: 12px; font-weight: 800; }
+    .seed-cost { display: block; color: #ffe986; font-size: 11px; margin-top: 2px; }
+    .control { border: 1px solid #d8e8bc35; border-radius: 10px; padding: 9px 12px; background: #ffffff0b; color: var(--ink); cursor: pointer; white-space: nowrap; }
+    .control:hover { background: #ffffff18; }
+    .board-wrap { position: relative; padding: 12px; background: linear-gradient(#163c2f, #173b2b); }
+    .board { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; aspect-ratio: 1.95; min-height: 285px; border: 3px solid #765136; border-radius: 8px; overflow: hidden; background: #755132; }
+    .cell { position: relative; display: grid; place-items: center; min-width: 0; cursor: crosshair; background: #659849; box-shadow: inset 0 0 0 1px #d6ed7840; transition: background .12s; }
+    .cell:nth-child(odd) { background: #74a852; }
+    .cell:hover { background: #8bbc5d; }
+    .cell::after { content: ""; position: absolute; inset: auto 8% 7% 8%; height: 8%; border-radius: 50%; background: #26462d55; }
+    .entity { position: relative; z-index: 1; font-size: clamp(23px, 4.1vw, 42px); line-height: 1; filter: drop-shadow(0 2px 1px #19302088); user-select: none; }
+    .zombie { position: absolute; left: 3px; top: 50%; transform: translateY(-56%); transition: left .4s linear; }
+    .projectile { position: absolute; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: #c7f370; box-shadow: 0 0 12px #c7f370; transform: translate(-50%, -50%); transition: left .5s linear; }
+    .sun { position: absolute; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #ffe773; box-shadow: 0 0 20px #ffe773aa; font-size: 25px; cursor: pointer; animation: bob 1.2s ease-in-out infinite alternate; }
+    @keyframes bob { to { transform: translateY(-8px) rotate(10deg); } }
+    .status { position: absolute; top: 20px; left: 50%; z-index: 8; transform: translateX(-50%); padding: 10px 17px; border-radius: 99px; background: #102d26eF; border: 1px solid #c9ed7755; font-size: 13px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 20px #081c18aa; }
+    .status[hidden] { display: none; }
+    .progress { display: flex; align-items: center; gap: 10px; padding: 0 14px 13px; color: var(--muted); font-size: 12px; }
+    .progress-track { flex: 1; height: 8px; overflow: hidden; border-radius: 99px; background: #ffffff18; }
+    .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #9bd44d, #e7d766); transition: width .25s; }
+    .help { display: flex; justify-content: space-between; gap: 20px; padding: 13px 16px; color: var(--muted); border-top: 1px solid #d7eaa022; font-size: 12px; }
+    .help strong { color: var(--ink); }
+    footer { margin-top: 14px; color: #d4d8b277; text-align: center; font-size: 11px; }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 20px, 570px); padding-top: 14px; }
+      header { align-items: start; }
+      .badge { font-size: 10px; padding: 7px 9px; }
+      .intro { align-items: start; flex-direction: column; gap: 5px; }
+      .toolbar { flex-wrap: wrap; }
+      .seed-bank { order: 3; flex-basis: 100%; }
+      .board-wrap { padding: 7px; }
+      .board { gap: 2px; aspect-ratio: 1.15; min-height: 0; }
+      .entity { font-size: clamp(19px, 6vw, 34px); }
+      .help { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <div><h1>PVZ 2: GARDENLESS</h1><p class="subtitle">Obrona zaczyna się tam, gdzie kończy się ogródek.</p></div>
+      </div>
+      <span class="badge">FANOWSKI PROTOTYP</span>
+    </header>
+
+    <section class="intro">
+      <div><h2>Przetrwaj najazd zombie!</h2><p>Zbieraj słońce, sadź obrońców i pilnuj każdej alei.</p></div>
+    </section>
+
+    <section class="game" aria-label="Gra Gardenless">
+      <div class="toolbar">
+        <div class="sun-counter" aria-live="polite"><span class="sun-icon">☀️</span><span id="sun-count">150</span></div>
+        <div class="seed-bank" aria-label="Wybór roślin">
+          <button class="seed selected" data-plant="shooter" type="button"><span class="seed-emoji">🌱</span><span><span class="seed-name">Groszkostrzelec</span><span class="seed-cost">☀ 100</span></span></button>
+          <button class="seed" data-plant="wall" type="button"><span class="seed-emoji">🥔</span><span><span class="seed-name">Orzech-obrońca</span><span class="seed-cost">☀ 50</span></span></button>
+          <button class="seed" data-plant="sun" type="button"><span class="seed-emoji">🌻</span><span><span class="seed-name">Słonecznik</span><span class="seed-cost">☀ 50</span></span></button>
+        </div>
+        <button class="control" id="pause" type="button">⏸ Pauza</button>
+        <button class="control" id="restart" type="button">↻ Od nowa</button>
+      </div>
+      <div class="board-wrap">
+        <div class="status" id="status" role="status" hidden></div>
+        <div class="board" id="board" aria-label="Plansza: pięć alei"></div>
+      </div>
+      <div class="progress"><span>Fala zombie</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span id="wave-label">0 / 12</span></div>
+      <div class="help"><span><strong>Jak grać:</strong> wybierz roślinę i kliknij pole. Klikaj ☀️, żeby zbierać słońce.</span><span>Powodzenia, obrońco! 🍃</span></div>
+    </section>
+    <footer>Samodzielny plik HTML · Działa offline · Fanowska, nieoficjalna koncepcja</footer>
+  </main>
+  <script>
+    (() => {
+      const rows = 5, cols = 9, board = document.querySelector("#board");
+      const sunLabel = document.querySelector("#sun-count"), status = document.querySelector("#status");
+      const pauseButton = document.querySelector("#pause"), progress = document.querySelector("#progress");
+      const waveLabel = document.querySelector("#wave-label");
+      const plants = { shooter: { icon: "🌱", cost: 100, hp: 1 }, wall: { icon: "🥔", cost: 50, hp: 6 }, sun: { icon: "🌻", cost: 50, hp: 1 } };
+      let cells = [], placed = new Map(), zombies = [], shots = [], suns = [], selected = "shooter";
+      let sunlight = 150, paused = false, ended = false, spawned = 0, nextId = 1, timers = [];
+
+      function setStatus(message) { status.textContent = message; status.hidden = !message; }
+      function drawSun() { sunLabel.textContent = sunlight; document.querySelectorAll(".seed").forEach(button => button.disabled = sunlight < plants[button.dataset.plant].cost); }
+      function makeBoard() {
+        board.replaceChildren(); cells = [];
+        for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+          const cell = document.createElement("div"); cell.className = "cell"; cell.dataset.row = row; cell.dataset.col = col;
+          cell.setAttribute("aria-label", `Aleja ${row + 1}, pole ${col + 1}`);
+          cell.addEventListener("click", () => plantAt(row, col));
+          board.append(cell); cells.push(cell);
+        }
+      }
+      function plantAt(row, col) {
+        if (paused || ended) return;
+        const key = `${row}:${col}`, plant = plants[selected];
+        if (placed.has(key)) { setStatus("To pole jest już zajęte!"); window.setTimeout(() => setStatus(""), 1000); return; }
+        if (sunlight < plant.cost) return;
+        sunlight -= plant.cost; drawSun();
+        const node = document.createElement("span"); node.className = "entity"; node.textContent = plant.icon;
+        node.title = plant.hp > 1 ? `Wytrzymałość: ${plant.hp}` : "";
+        cells[row * cols + col].append(node);
+        placed.set(key, { row, col, type: selected, hp: plant.hp, node });
+      }
+      function spawnZombie() {
+        if (ended || paused || spawned >= 12) return;
+        const row = Math.floor(Math.random() * rows), zombie = { id: nextId++, row, col: cols - 1, hp: 3, node: document.createElement("span") };
+        zombie.node.className = "entity zombie"; zombie.node.textContent = "🧟";
+        cells[row * cols + zombie.col].append(zombie.node); zombies.push(zombie); spawned++;
+        progress.style.width = `${spawned / 12 * 100}%`; waveLabel.textContent = `${spawned} / 12`;
+      }
+      function shoot() {
+        if (ended || paused) return;
+        for (const plant of placed.values()) if (plant.type === "shooter" && zombies.some(z => z.row === plant.row && z.col > plant.col)) {
+          const shot = { row: plant.row, col: plant.col, node: document.createElement("i") };
+          shot.node.className = "projectile";
+          shot.node.style.top = `${(shot.row + .5) / rows * 100}%`;
+          shot.node.style.left = `${(shot.col + .5) / cols * 100}%`;
+          board.append(shot.node); shots.push(shot);
+        }
+        for (const plant of placed.values()) if (plant.type === "sun" && Math.random() < .65) dropSun(plant.row, plant.col);
+      }
+      function dropSun(row, col) {
+        const sun = document.createElement("button"); sun.type = "button"; sun.className = "sun"; sun.textContent = "☀️";
+        sun.setAttribute("aria-label", "Zbierz 25 słońca"); cells[row * cols + col].append(sun);
+        const item = { node: sun, timer: window.setTimeout(() => { sun.remove(); suns = suns.filter(s => s.node !== sun); }, 7000) };
+        sun.addEventListener("click", event => { event.stopPropagation(); if (paused || ended) return; window.clearTimeout(item.timer); sunlight += 25; drawSun(); sun.remove(); suns = suns.filter(s => s !== item); });
+        suns.push(item);
+      }
+      function tick() {
+        if (paused || ended) return;
+        for (const shot of [...shots]) {
+          shot.col++;
+          const target = zombies.find(z => z.row === shot.row && z.col === shot.col);
+          if (target) { target.hp--; shot.node.remove(); shots = shots.filter(s => s !== shot); if (target.hp <= 0) { target.node.remove(); zombies = zombies.filter(z => z !== target); } }
+          else if (shot.col >= cols) { shot.node.remove(); shots = shots.filter(s => s !== shot); }
+          else shot.node.style.left = `${(shot.col + .5) / cols * 100}%`;
+        }
+        for (const zombie of [...zombies]) {
+          const blocker = placed.get(`${zombie.row}:${zombie.col - 1}`);
+          if (blocker) {
+            blocker.hp--;
+            if (blocker.hp <= 0) { blocker.node.remove(); placed.delete(`${blocker.row}:${blocker.col}`); }
+            continue;
+          }
+          zombie.col--;
+          if (zombie.col < 0) { finish(false); return; }
+          cells[zombie.row * cols + zombie.col].append(zombie.node);
+        }
+        if (spawned === 12 && zombies.length === 0) finish(true);
+      }
+      function finish(won) {
+        ended = true; setStatus(won ? "Wygrana! Ogródek uratowany! 🌿" : "Koniec gry! Zombie przedarły się! 🧟");
+        pauseButton.disabled = true;
+      }
+      function reset() {
+        timers.forEach(window.clearInterval); timers = [];
+        placed.clear(); zombies = []; shots = []; suns.forEach(s => window.clearTimeout(s.timer)); suns = [];
+        sunlight = 150; paused = false; ended = false; spawned = 0; nextId = 1;
+        pauseButton.disabled = false; pauseButton.textContent = "⏸ Pauza"; progress.style.width = "0%"; waveLabel.textContent = "0 / 12"; setStatus(""); drawSun(); makeBoard();
+        timers.push(window.setInterval(spawnZombie, 5000), window.setInterval(tick, 850), window.setInterval(shoot, 1600), window.setInterval(() => { if (!paused && !ended) { sunlight += 25; drawSun(); } }, 8000));
+      }
+      document.querySelectorAll(".seed").forEach(button => button.addEventListener("click", () => {
+        selected = button.dataset.plant; document.querySelectorAll(".seed").forEach(item => item.classList.toggle("selected", item === button));
+      }));
+      pauseButton.addEventListener("click", () => {
+        if (ended) return;
+        paused = !paused; pauseButton.textContent = paused ? "▶ Wznów" : "⏸ Pauza"; setStatus(paused ? "Gra wstrzymana" : "");
+      });
+      document.querySelector("#restart").addEventListener("click", reset);
+      reset();
+    })();
+  </script>
+</body>
+</html>

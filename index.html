@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e29">
+  <meta name="description" content="PVZ 2 GARDENLESS fan — nieoficjalna gra przeglądarkowa i roślinna obrona przed zombie.">
+  <title>PVZ 2: Gardenless — obroń ostatnią aleję</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --cream: #fff8df;
+      --muted: #cad3b6;
+      --lime: #c7eb72;
+      --panel: #153b30;
+      --line: #d4ec8c35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 80% 10%, #b9e36325, transparent 27rem),
+        radial-gradient(ellipse at 10% 55%, #44a56a25, transparent 32rem),
+        linear-gradient(145deg, #102f2b, #0b2423 68%, #142f25);
+      font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 900; letter-spacing: .11em; }
+    .brand-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 14px; background: #a6d95118; font-size: 25px; }
+    .tag { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--lime); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+    .hero { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 30px; min-height: 390px; padding: 25px 0 40px; }
+    .eyebrow { margin: 0 0 12px; color: var(--lime); font-size: 12px; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { max-width: 670px; margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .96; letter-spacing: -.055em; }
+    h1 span { color: var(--lime); }
+    .lead { max-width: 510px; margin: 18px 0 24px; color: var(--muted); font-size: clamp(15px, 2vw, 18px); line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .play { display: inline-flex; align-items: center; gap: 10px; padding: 14px 19px; border: 0; border-radius: 13px; background: linear-gradient(135deg, #d4f27d, #95cb4c); color: #183622; box-shadow: 0 8px 24px #96d45735; font-size: 15px; font-weight: 950; text-decoration: none; transition: transform .16s, box-shadow .16s; }
+    .play:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #96d45755; }
+    .play:focus-visible, .more:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .play-icon { font-size: 20px; }
+    .offline { color: #c5d0b2a8; font-size: 12px; }
+    .art-stage { position: relative; display: grid; place-items: center; min-height: 330px; }
+    .moon { position: absolute; top: 22px; right: 28px; width: 64px; height: 64px; border-radius: 50%; background: #f6eaa8; box-shadow: 0 0 50px #f6eaa844; }
+    .hill { position: absolute; right: -3vw; bottom: 1px; left: -2vw; height: 120px; border-radius: 55% 48% 0 0; background: linear-gradient(140deg, #548c4d, #254f3a); transform: rotate(-4deg); }
+    .hero-plant { position: relative; z-index: 1; width: min(100%, 345px); filter: drop-shadow(0 18px 13px #071b14a8); animation: sway 4s ease-in-out infinite alternate; }
+    @keyframes sway { to { transform: rotate(3deg) translateY(-5px); } }
+    .speech { position: absolute; z-index: 2; top: 34px; left: 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px 12px 12px 3px; background: #173b30eF; color: var(--cream); font-size: 12px; font-weight: 800; transform: rotate(-5deg); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 3px 0 14px; }
+    h2 { margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: -.025em; }
+    .section-note { margin: 0; color: var(--muted); font-size: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, #194334, #123329); box-shadow: inset 0 1px #ffffff0b; }
+    .card-art { display: grid; place-items: center; height: 150px; background: radial-gradient(ellipse, #a7d85822, transparent 66%); }
+    .card-art svg { width: 117px; height: 126px; filter: drop-shadow(0 9px 8px #061b1580); }
+    .card-copy { padding: 0 16px 17px; }
+    .card-copy h3 { margin: 0 0 5px; font-size: 16px; }
+    .card-copy p { min-height: 38px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .cost { display: inline-block; margin-top: 11px; color: #ffe98d; font-size: 11px; font-weight: 850; }
+    .how { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 19px 0 0; }
+    .info { padding: 17px 18px; border: 1px solid var(--line); border-radius: 15px; background: #ffffff08; }
+    .info h3 { margin: 0 0 7px; font-size: 14px; }
+    .info p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .more { color: var(--lime); font-weight: 800; text-decoration: none; }
+    footer { display: flex; justify-content: space-between; gap: 16px; margin: 24px 0 18px; padding-top: 14px; border-top: 1px solid #d4ec8c22; color: #cad3b68c; font-size: 11px; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 24px, 520px); }
+      header { padding: 15px 0; }
+      .tag { font-size: 9px; padding: 7px 9px; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 32px 0 24px; }
+      .art-stage { min-height: 245px; margin-top: -5px; }
+      .hero-plant { width: 240px; }
+      .moon { right: 11%; width: 47px; height: 47px; }
+      .speech { top: 25px; left: 5%; }
+      .hill { height: 95px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; }
+      .card { display: grid; grid-template-columns: 115px 1fr; align-items: center; }
+      .card-art { height: 135px; }
+      .card-art svg { width: 98px; height: 112px; }
+      .card-copy p { min-height: 0; }
+      .how { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="brand-icon" aria-hidden="true">🌿</span> GARDENLESS</div>
+      <span class="tag">FANOWSKI PROTOTYP</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Ostatnia aleja. Ostatnia szansa.</p>
+          <h1 id="hero-title">PVZ 2:<br><span>Gardenless</span></h1>
+          <p class="lead">Ogród zniknął, ale obrońcy zostali. Zbuduj roślinną ekipę, zbieraj słońce i nie pozwól, by zombie przeszły przez aleje.</p>
+          <div class="actions">
+            <a class="play" href="gardenless.html"><span class="play-icon" aria-hidden="true">▶</span> Otwórz grę</a>
+            <span class="offline">Nie wymaga instalacji · działa offline</span>
+          </div>
+        </div>
+        <div class="art-stage" aria-label="Oryginalna ilustracja roślinnego obrońcy">
+          <div class="moon" aria-hidden="true"></div>
+          <div class="speech">Aleja jest nasza! 🍃</div>
+          <div class="hill" aria-hidden="true"></div>
+          <svg class="hero-plant" viewBox="0 0 300 330" role="img" aria-labelledby="hero-plant-title">
+            <title id="hero-plant-title">Autorska ilustracja roślinnego obrońcy</title>
+            <path d="M144 296c8-55 10-102 3-148" fill="none" stroke="#65a94d" stroke-width="17" stroke-linecap="round"/>
+            <path d="M145 232c-47-45-72-33-69-18 6 28 38 37 70 32m4-36c37-40 64-29 57-12-9 24-31 32-58 30" fill="#77bb52" stroke="#397744" stroke-width="5"/>
+            <path d="M85 212c19 2 39 13 57 29m62-67c-16 11-32 28-47 45" fill="none" stroke="#a9d66a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M123 303h57l18 15H103z" fill="#79553c"/>
+            <path d="M103 315h95" stroke="#a47a4d" stroke-width="8" stroke-linecap="round"/>
+            <path d="M96 111c-2-51 39-82 88-72 41 8 66 48 50 87-13 32-49 51-91 42-28-6-45-26-47-57z" fill="#9bd25b" stroke="#477e40" stroke-width="7"/>
+            <ellipse cx="203" cy="129" rx="53" ry="40" fill="#70b94e" stroke="#477e40" stroke-width="7"/>
+            <ellipse cx="214" cy="128" rx="28" ry="19" fill="#173e33"/>
+            <ellipse cx="105" cy="100" rx="21" ry="29" fill="#fff9df" transform="rotate(-14 105 100)"/>
+            <ellipse cx="110" cy="104" rx="8" ry="12" fill="#263a2d"/>
+            <path d="M93 70c9-12 25-18 39-15" fill="none" stroke="#477e40" stroke-width="7" stroke-linecap="round"/>
+            <path d="M90 151c19 16 46 21 70 13" fill="none" stroke="#477e40" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="133" cy="130" r="4" fill="#31583a"/>
+            <path d="M65 295c16-20 34-19 48 0m83 0c15-21 34-18 45 0" fill="none" stroke="#387443" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <section aria-labelledby="team-title">
+        <div class="section-heading">
+          <h2 id="team-title">Poznaj swoją ekipę</h2>
+          <p class="section-note">Wybierz obrońcę i dopasuj go do sytuacji.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-art">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja słonecznika">
+                <g fill="#f7d957" stroke="#d8a938" stroke-width="2">
+                  <ellipse cx="60" cy="28" rx="11" ry="22"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(45 60 60)"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(90 60 60)"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(135 60 60)"/>
+                </g>
+                <circle cx="60" cy="60" r="27" fill="#754624"/><circle cx="60" cy="60" r="22" fill="#9e6330"/>
+                <g fill="#392e22"><ellipse cx="51" cy="57" rx="3" ry="5"/><ellipse cx="69" cy="57" rx="3" ry="5"/></g>
+                <path d="M52 68q8 8 16 0" fill="none" stroke="#392e22" stroke-width="3" stroke-linecap="round"/>
+                <path d="M58 86v34m0-16c-17-17-30-9-26 0 6 11 17 12 26 10m2-17c15-17 28-10 23-1-5 9-14 12-24 11" fill="#70ad48" stroke="#397541" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="card-copy"><h3>Słonecznik</h3><p>Przygotowuje dodatkowe słońce, żeby szybciej rozstawić obronę.</p><span class="cost">☀ Koszt: 50</span></div>
+          </article>
+          <article class="card">
+            <div class="card-art">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja roślinnego strzelca">
+                <path d="M56 112v-39m0 23c-23-20-33-8-26 1 6 8 17 10 27 7m0-15c19-17 31-7 24 1-6 7-15 9-24 8" fill="#6eb24c" stroke="#397541" stroke-width="4"/>
+                <path d="M34 58c-1-23 13-39 32-37 19 2 30 19 23 37-5 15-20 21-38 17-11-3-17-8-17-17z" fill="#8fce57" stroke="#477e40" stroke-width="4"/>
+                <ellipse cx="80" cy="57" rx="30" ry="22" fill="#70b84e" stroke="#477e40" stroke-width="4"/>
+                <ellipse cx="90" cy="57" rx="15" ry="10" fill="#173e33"/>
+                <ellipse cx="43" cy="45" rx="9" ry="13" fill="#fff9df" transform="rotate(-12 43 45)"/>
+                <ellipse cx="46" cy="47" rx="3" ry="5" fill="#263a2d"/>
+                <path d="M38 124h41" stroke="#81583c" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-copy"><h3>Groszkostrzelec</h3><p>Strzela przez aleję i zatrzymuje nadciągające zombie.</p><span class="cost">☀ Koszt: 100</span></div>
+          </article>
+          <article class="card">
+            <div class="card-art">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja ziemniaczanego obrońcy">
+                <path d="M27 76c-4-28 13-52 39-52 24 0 38 17 34 43-3 26-16 46-40 46-19 0-30-14-33-37z" fill="#c89657" stroke="#8c613b" stroke-width="5"/>
+                <path d="M34 60c12-11 35-13 54-3m-48 39c16 10 33 9 49-1" fill="none" stroke="#dfb87a" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="48" cy="67" rx="4" ry="6" fill="#433528"/><ellipse cx="76" cy="67" rx="4" ry="6" fill="#433528"/>
+                <path d="M51 84q12 8 23 0" fill="none" stroke="#69492f" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="36" cy="47" r="3" fill="#805b3a"/><circle cx="87" cy="90" r="3" fill="#805b3a"/>
+                <path d="M24 124h73" stroke="#81583c" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-copy"><h3>Orzech-obrońca</h3><p>Wytrzymały blok, który kupuje czas dla twojej drużyny.</p><span class="cost">☀ Koszt: 50</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="how" aria-label="Zasady gry">
+        <article class="info"><h3>🌞 Zbieraj i planuj</h3><p>Klikaj pojawiające się słońce. Każda roślina kosztuje słońce — wybieraj, czy wzmocnić atak, czy postawić obronę.</p></article>
+        <article class="info"><h3>🧟 Broń wszystkich alei</h3><p>Ustaw rośliny na planszy, zanim zombie dotrą do końca rzędu. Przetrwaj wszystkie 12 ataków, by wygrać.</p></article>
+      </section>
+    </main>
+
+    <footer>
+      <span>Fanowski, nieoficjalny projekt. Nie jest powiązany z twórcami Plants vs. Zombies.</span>
+      <span>Ilustracje SVG wykonane na potrzeby tej strony · brak zewnętrznych grafik</span>
+    </footer>
+  </div>
+</body>
+</html>
