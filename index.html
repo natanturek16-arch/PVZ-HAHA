@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102e29">
+  <link rel="icon" href="data:,">
   <meta name="description" content="PVZ 2 GARDENLESS fan — nieoficjalna gra przeglądarkowa i roślinna obrona przed zombie.">
   <title>PVZ 2: Gardenless — obroń ostatnią aleję</title>
   <style>
@@ -29,9 +30,12 @@
     a { color: inherit; }
     .wrap { width: min(1080px, calc(100% - 36px)); margin: auto; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 900; letter-spacing: .11em; }
     .brand-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 14px; background: #a6d95118; font-size: 25px; }
     .tag { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--lime); font-size: 11px; font-weight: 850; letter-spacing: .12em; }
+    .language { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: #ffffff0b; color: var(--cream); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .language:hover { border-color: var(--lime); color: var(--lime); }
     .hero { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 30px; min-height: 390px; padding: 25px 0 40px; }
     .eyebrow { margin: 0 0 12px; color: var(--lime); font-size: 12px; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
     h1 { max-width: 670px; margin: 0; font-size: clamp(42px, 8vw, 82px); line-height: .96; letter-spacing: -.055em; }
@@ -69,7 +73,8 @@
     @media (max-width: 720px) {
       .wrap { width: min(100% - 24px, 520px); }
       header { padding: 15px 0; }
-      .tag { font-size: 9px; padding: 7px 9px; }
+      .tag { display: none; }
+      .language { padding: 8px 10px; }
       .hero { grid-template-columns: 1fr; gap: 0; padding: 32px 0 24px; }
       .art-stage { min-height: 245px; margin-top: -5px; }
       .hero-plant { width: 240px; }
@@ -92,26 +97,29 @@
   <div class="wrap">
     <header>
       <div class="brand"><span class="brand-icon" aria-hidden="true">🌿</span> GARDENLESS</div>
-      <span class="tag">FANOWSKI PROTOTYP</span>
+      <div class="header-actions">
+        <button class="language" id="language-toggle" type="button" aria-label="Zmień język">English</button>
+        <span class="tag" data-i18n="badge">FANOWSKI PROTOTYP</span>
+      </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow">Ostatnia aleja. Ostatnia szansa.</p>
+          <p class="eyebrow" data-i18n="eyebrow">Ostatnia aleja. Ostatnia szansa.</p>
           <h1 id="hero-title">PVZ 2:<br><span>Gardenless</span></h1>
-          <p class="lead">Ogród zniknął, ale obrońcy zostali. Zbuduj roślinną ekipę, zbieraj słońce i nie pozwól, by zombie przeszły przez aleje.</p>
+          <p class="lead" data-i18n="lead">Ogród zniknął, ale obrońcy zostali. Zbuduj roślinną ekipę, zbieraj słońce i nie pozwól, by zombie przeszły przez aleje.</p>
           <div class="actions">
-            <a class="play" href="gardenless.html"><span class="play-icon" aria-hidden="true">▶</span> Otwórz grę</a>
-            <span class="offline">Nie wymaga instalacji · działa offline</span>
+            <a class="play" id="play-link" href="gardenless.html"><span class="play-icon" aria-hidden="true">▶</span> <span data-i18n="openGame">Otwórz grę</span></a>
+            <span class="offline" data-i18n="offline">Nie wymaga instalacji · działa offline</span>
           </div>
         </div>
-        <div class="art-stage" aria-label="Oryginalna ilustracja roślinnego obrońcy">
+        <div class="art-stage" aria-label="Oryginalna ilustracja roślinnego obrońcy" data-i18n-aria="heroArt">
           <div class="moon" aria-hidden="true"></div>
-          <div class="speech">Aleja jest nasza! 🍃</div>
+          <div class="speech" data-i18n="speech">Aleja jest nasza! 🍃</div>
           <div class="hill" aria-hidden="true"></div>
           <svg class="hero-plant" viewBox="0 0 300 330" role="img" aria-labelledby="hero-plant-title">
-            <title id="hero-plant-title">Autorska ilustracja roślinnego obrońcy</title>
+            <title id="hero-plant-title" data-i18n="heroArt">Autorska ilustracja roślinnego obrońcy</title>
             <path d="M144 296c8-55 10-102 3-148" fill="none" stroke="#65a94d" stroke-width="17" stroke-linecap="round"/>
             <path d="M145 232c-47-45-72-33-69-18 6 28 38 37 70 32m4-36c37-40 64-29 57-12-9 24-31 32-58 30" fill="#77bb52" stroke="#397744" stroke-width="5"/>
             <path d="M85 212c19 2 39 13 57 29m62-67c-16 11-32 28-47 45" fill="none" stroke="#a9d66a" stroke-width="4" stroke-linecap="round"/>
@@ -132,13 +140,13 @@
 
       <section aria-labelledby="team-title">
         <div class="section-heading">
-          <h2 id="team-title">Poznaj swoją ekipę</h2>
-          <p class="section-note">Wybierz obrońcę i dopasuj go do sytuacji.</p>
+          <h2 id="team-title" data-i18n="teamTitle">Poznaj swoją ekipę</h2>
+          <p class="section-note" data-i18n="sectionNote">Wybierz obrońcę i dopasuj go do sytuacji.</p>
         </div>
         <div class="cards">
           <article class="card">
             <div class="card-art">
-              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja słonecznika">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja słonecznika" data-i18n-aria="sunflower">
                 <g fill="#f7d957" stroke="#d8a938" stroke-width="2">
                   <ellipse cx="60" cy="28" rx="11" ry="22"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(45 60 60)"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(90 60 60)"/><ellipse cx="60" cy="28" rx="11" ry="22" transform="rotate(135 60 60)"/>
                 </g>
@@ -148,11 +156,11 @@
                 <path d="M58 86v34m0-16c-17-17-30-9-26 0 6 11 17 12 26 10m2-17c15-17 28-10 23-1-5 9-14 12-24 11" fill="#70ad48" stroke="#397541" stroke-width="4"/>
               </svg>
             </div>
-            <div class="card-copy"><h3>Słonecznik</h3><p>Przygotowuje dodatkowe słońce, żeby szybciej rozstawić obronę.</p><span class="cost">☀ Koszt: 50</span></div>
+            <div class="card-copy"><h3 data-i18n="sunflower">Słonecznik</h3><p data-i18n="sunflowerDesc">Przygotowuje dodatkowe słońce, żeby szybciej rozstawić obronę.</p><span class="cost"><span data-i18n="cost">☀ Koszt</span>: 50</span></div>
           </article>
           <article class="card">
             <div class="card-art">
-              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja roślinnego strzelca">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja roślinnego strzelca" data-i18n-aria="shooter">
                 <path d="M56 112v-39m0 23c-23-20-33-8-26 1 6 8 17 10 27 7m0-15c19-17 31-7 24 1-6 7-15 9-24 8" fill="#6eb24c" stroke="#397541" stroke-width="4"/>
                 <path d="M34 58c-1-23 13-39 32-37 19 2 30 19 23 37-5 15-20 21-38 17-11-3-17-8-17-17z" fill="#8fce57" stroke="#477e40" stroke-width="4"/>
                 <ellipse cx="80" cy="57" rx="30" ry="22" fill="#70b84e" stroke="#477e40" stroke-width="4"/>
@@ -162,11 +170,11 @@
                 <path d="M38 124h41" stroke="#81583c" stroke-width="7" stroke-linecap="round"/>
               </svg>
             </div>
-            <div class="card-copy"><h3>Groszkostrzelec</h3><p>Strzela przez aleję i zatrzymuje nadciągające zombie.</p><span class="cost">☀ Koszt: 100</span></div>
+            <div class="card-copy"><h3 data-i18n="shooter">Groszkostrzelec</h3><p data-i18n="shooterDesc">Strzela przez aleję i zatrzymuje nadciągające zombie.</p><span class="cost"><span data-i18n="cost">☀ Koszt</span>: 100</span></div>
           </article>
           <article class="card">
             <div class="card-art">
-              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja ziemniaczanego obrońcy">
+              <svg viewBox="0 0 120 140" role="img" aria-label="Ilustracja ziemniaczanego obrońcy" data-i18n-aria="wall">
                 <path d="M27 76c-4-28 13-52 39-52 24 0 38 17 34 43-3 26-16 46-40 46-19 0-30-14-33-37z" fill="#c89657" stroke="#8c613b" stroke-width="5"/>
                 <path d="M34 60c12-11 35-13 54-3m-48 39c16 10 33 9 49-1" fill="none" stroke="#dfb87a" stroke-width="4" stroke-linecap="round"/>
                 <ellipse cx="48" cy="67" rx="4" ry="6" fill="#433528"/><ellipse cx="76" cy="67" rx="4" ry="6" fill="#433528"/>
@@ -175,21 +183,80 @@
                 <path d="M24 124h73" stroke="#81583c" stroke-width="7" stroke-linecap="round"/>
               </svg>
             </div>
-            <div class="card-copy"><h3>Orzech-obrońca</h3><p>Wytrzymały blok, który kupuje czas dla twojej drużyny.</p><span class="cost">☀ Koszt: 50</span></div>
+            <div class="card-copy"><h3 data-i18n="wall">Orzech-obrońca</h3><p data-i18n="wallDesc">Wytrzymały blok, który kupuje czas dla twojej drużyny.</p><span class="cost"><span data-i18n="cost">☀ Koszt</span>: 50</span></div>
           </article>
         </div>
       </section>
 
-      <section class="how" aria-label="Zasady gry">
-        <article class="info"><h3>🌞 Zbieraj i planuj</h3><p>Klikaj pojawiające się słońce. Każda roślina kosztuje słońce — wybieraj, czy wzmocnić atak, czy postawić obronę.</p></article>
-        <article class="info"><h3>🧟 Broń wszystkich alei</h3><p>Ustaw rośliny na planszy, zanim zombie dotrą do końca rzędu. Przetrwaj wszystkie 12 ataków, by wygrać.</p></article>
+      <section class="how" aria-label="Zasady gry" data-i18n-aria="rules">
+        <article class="info"><h3 data-i18n="collectTitle">🌞 Zbieraj i planuj</h3><p data-i18n="collectDesc">Klikaj pojawiające się słońce. Każda roślina kosztuje słońce — wybieraj, czy wzmocnić atak, czy postawić obronę.</p></article>
+        <article class="info"><h3 data-i18n="defendTitle">🧟 Broń wszystkich alei</h3><p data-i18n="defendDesc">Ustaw rośliny na planszy, zanim zombie dotrą do końca rzędu. Przetrwaj wszystkie 12 ataków, by wygrać.</p></article>
       </section>
     </main>
 
     <footer>
-      <span>Fanowski, nieoficjalny projekt. Nie jest powiązany z twórcami Plants vs. Zombies.</span>
-      <span>Ilustracje SVG wykonane na potrzeby tej strony · brak zewnętrznych grafik</span>
+      <span data-i18n="disclaimer">Fanowski, nieoficjalny projekt. Nie jest powiązany z twórcami Plants vs. Zombies.</span>
+      <span data-i18n="artCredit">Ilustracje SVG wykonane na potrzeby tej strony · brak zewnętrznych grafik</span>
     </footer>
   </div>
+  <script>
+    (() => {
+      const copy = {
+        pl: {
+          title: "PVZ 2: Gardenless — obroń ostatnią aleję",
+          description: "PVZ 2 GARDENLESS fan — nieoficjalna gra przeglądarkowa i roślinna obrona przed zombie.",
+          switchLabel: "Zmień język", button: "English", badge: "FANOWSKI PROTOTYP",
+          eyebrow: "Ostatnia aleja. Ostatnia szansa.",
+          lead: "Ogród zniknął, ale obrońcy zostali. Zbuduj roślinną ekipę, zbieraj słońce i nie pozwól, by zombie przeszły przez aleje.",
+          openGame: "Otwórz grę", offline: "Nie wymaga instalacji · działa offline",
+          heroArt: "Autorska ilustracja roślinnego obrońcy", speech: "Aleja jest nasza! 🍃",
+          teamTitle: "Poznaj swoją ekipę", sectionNote: "Wybierz obrońcę i dopasuj go do sytuacji.",
+          sunflower: "Słonecznik", sunflowerDesc: "Przygotowuje dodatkowe słońce, żeby szybciej rozstawić obronę.",
+          shooter: "Groszkostrzelec", shooterDesc: "Strzela przez aleję i zatrzymuje nadciągające zombie.",
+          wall: "Orzech-obrońca", wallDesc: "Wytrzymały blok, który kupuje czas dla twojej drużyny.",
+          cost: "☀ Koszt", rules: "Zasady gry", collectTitle: "🌞 Zbieraj i planuj",
+          collectDesc: "Klikaj pojawiające się słońce. Każda roślina kosztuje słońce — wybieraj, czy wzmocnić atak, czy postawić obronę.",
+          defendTitle: "🧟 Broń wszystkich alei",
+          defendDesc: "Ustaw rośliny na planszy, zanim zombie dotrą do końca rzędu. Przetrwaj wszystkie 12 ataków, by wygrać.",
+          disclaimer: "Fanowski, nieoficjalny projekt. Nie jest powiązany z twórcami Plants vs. Zombies.",
+          artCredit: "Ilustracje SVG wykonane na potrzeby tej strony · brak zewnętrznych grafik"
+        },
+        en: {
+          title: "PVZ 2: Gardenless — defend the last lane",
+          description: "PVZ 2 GARDENLESS fan — an unofficial browser game about defending lanes from zombies with plants.",
+          switchLabel: "Change language", button: "Polski", badge: "FAN-MADE PROTOTYPE",
+          eyebrow: "The last lane. The last stand.",
+          lead: "The garden is gone, but its defenders remain. Build your plant team, collect sunlight, and stop the zombies from crossing the lanes.",
+          openGame: "Open the game", offline: "No installation needed · works offline",
+          heroArt: "Original illustration of a plant defender", speech: "This lane is ours! 🍃",
+          teamTitle: "Meet your team", sectionNote: "Choose a defender to match the situation.",
+          sunflower: "Sunflower", sunflowerDesc: "Produces extra sunlight to help you build your defenses faster.",
+          shooter: "Peashooter", shooterDesc: "Shoots down the lane to stop approaching zombies.",
+          wall: "Wall-nut defender", wallDesc: "A sturdy blocker that buys time for your team.",
+          cost: "☀ Cost", rules: "How to play", collectTitle: "🌞 Collect and plan",
+          collectDesc: "Click the sunlight that appears. Every plant costs sunlight, so choose whether to boost your attack or build your defense.",
+          defendTitle: "🧟 Defend every lane",
+          defendDesc: "Place plants before the zombies reach the end of a row. Survive all 12 attacks to win.",
+          disclaimer: "An unofficial fan project. Not affiliated with the creators of Plants vs. Zombies.",
+          artCredit: "Original SVG illustrations made for this page · no external images"
+        }
+      };
+      const toggle = document.querySelector("#language-toggle");
+      const gameLink = document.querySelector("#play-link");
+      function setLanguage(language) {
+        const strings = copy[language];
+        document.documentElement.lang = language;
+        document.title = strings.title;
+        document.querySelector('meta[name="description"]').content = strings.description;
+        document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = strings[node.dataset.i18n]; });
+        document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", strings[node.dataset.i18nAria]); });
+        toggle.textContent = strings.button;
+        toggle.setAttribute("aria-label", strings.switchLabel);
+        gameLink.href = `gardenless.html?lang=${language}`;
+      }
+      toggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "pl" ? "en" : "pl"));
+      setLanguage("pl");
+    })();
+  </script>
 </body>
 </html>

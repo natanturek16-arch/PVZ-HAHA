@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#174f36">
+  <link rel="icon" href="data:,">
   <title>PVZ 2 GARDENLESS fan — gra</title>
   <style>
     :root {
@@ -29,6 +30,7 @@
     header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 19px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark { font-size: 38px; filter: drop-shadow(0 4px 0 #09271e); }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
     h1 { margin: 0; font-size: clamp(20px, 4vw, 31px); letter-spacing: .02em; }
     .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .badge { border: 1px solid #a4d45d66; color: var(--leaf); border-radius: 99px; padding: 8px 13px; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
@@ -87,52 +89,99 @@
     <header>
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">🌿</span>
-        <div><h1>PVZ 2: GARDENLESS</h1><p class="subtitle">Obrona zaczyna się tam, gdzie kończy się ogródek.</p></div>
+        <div><h1>PVZ 2: GARDENLESS</h1><p class="subtitle" data-i18n="subtitle">Obrona zaczyna się tam, gdzie kończy się ogródek.</p></div>
       </div>
-      <span class="badge">FANOWSKI PROTOTYP</span>
+      <div class="header-actions">
+        <button class="control" id="language-toggle" type="button" aria-label="Zmień język">English</button>
+        <span class="badge" data-i18n="badge">FANOWSKI PROTOTYP</span>
+      </div>
     </header>
 
-    <section class="intro">
-      <div><h2>Przetrwaj najazd zombie!</h2><p>Zbieraj słońce, sadź obrońców i pilnuj każdej alei.</p></div>
+    <section class="intro" aria-labelledby="intro-title">
+      <div><h2 id="intro-title" data-i18n="introTitle">Przetrwaj najazd zombie!</h2><p data-i18n="introText">Zbieraj słońce, sadź obrońców i pilnuj każdej alei.</p></div>
     </section>
 
-    <section class="game" aria-label="Gra Gardenless">
+    <section class="game" aria-label="Gra Gardenless" data-i18n-aria="game">
       <div class="toolbar">
         <div class="sun-counter" aria-live="polite"><span class="sun-icon">☀️</span><span id="sun-count">150</span></div>
-        <div class="seed-bank" aria-label="Wybór roślin">
-          <button class="seed selected" data-plant="shooter" type="button"><span class="seed-emoji">🌱</span><span><span class="seed-name">Groszkostrzelec</span><span class="seed-cost">☀ 100</span></span></button>
-          <button class="seed" data-plant="wall" type="button"><span class="seed-emoji">🥔</span><span><span class="seed-name">Orzech-obrońca</span><span class="seed-cost">☀ 50</span></span></button>
-          <button class="seed" data-plant="sun" type="button"><span class="seed-emoji">🌻</span><span><span class="seed-name">Słonecznik</span><span class="seed-cost">☀ 50</span></span></button>
+        <div class="seed-bank" aria-label="Wybór roślin" data-i18n-aria="plants">
+          <button class="seed selected" data-plant="shooter" type="button"><span class="seed-emoji">🌱</span><span><span class="seed-name" data-i18n="shooter">Groszkostrzelec</span><span class="seed-cost">☀ 100</span></span></button>
+          <button class="seed" data-plant="wall" type="button"><span class="seed-emoji">🥔</span><span><span class="seed-name" data-i18n="wall">Orzech-obrońca</span><span class="seed-cost">☀ 50</span></span></button>
+          <button class="seed" data-plant="sun" type="button"><span class="seed-emoji">🌻</span><span><span class="seed-name" data-i18n="sunflower">Słonecznik</span><span class="seed-cost">☀ 50</span></span></button>
         </div>
-        <button class="control" id="pause" type="button">⏸ Pauza</button>
-        <button class="control" id="restart" type="button">↻ Od nowa</button>
+        <button class="control" id="pause" data-i18n="pause" type="button">⏸ Pauza</button>
+        <button class="control" id="restart" data-i18n="restart" type="button">↻ Od nowa</button>
       </div>
       <div class="board-wrap">
         <div class="status" id="status" role="status" hidden></div>
         <div class="board" id="board" aria-label="Plansza: pięć alei"></div>
       </div>
-      <div class="progress"><span>Fala zombie</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span id="wave-label">0 / 12</span></div>
-      <div class="help"><span><strong>Jak grać:</strong> wybierz roślinę i kliknij pole. Klikaj ☀️, żeby zbierać słońce.</span><span>Powodzenia, obrońco! 🍃</span></div>
+      <div class="progress"><span data-i18n="wave">Fala zombie</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span id="wave-label">0 / 12</span></div>
+      <div class="help"><span><strong data-i18n="helpTitle">Jak grać:</strong> <span data-i18n="help">wybierz roślinę i kliknij pole. Klikaj ☀️, żeby zbierać słońce.</span></span><span data-i18n="goodLuck">Powodzenia, obrońco! 🍃</span></div>
     </section>
-    <footer>Samodzielny plik HTML · Działa offline · Fanowska, nieoficjalna koncepcja</footer>
+    <footer data-i18n="footer">Samodzielny plik HTML · Działa offline · Fanowska, nieoficjalna koncepcja</footer>
   </main>
   <script>
     (() => {
+      const copy = {
+        pl: {
+          title: "PVZ 2 GARDENLESS fan — gra", subtitle: "Obrona zaczyna się tam, gdzie kończy się ogródek.",
+          badge: "FANOWSKI PROTOTYP", introTitle: "Przetrwaj najazd zombie!",
+          introText: "Zbieraj słońce, sadź obrońców i pilnuj każdej alei.",
+          game: "Gra Gardenless", plants: "Wybór roślin", shooter: "Groszkostrzelec",
+          wall: "Orzech-obrońca", sunflower: "Słonecznik", pause: "⏸ Pauza",
+          resume: "▶ Wznów", restart: "↻ Od nowa", wave: "Fala zombie",
+          helpTitle: "Jak grać:", help: "wybierz roślinę i kliknij pole. Klikaj ☀️, żeby zbierać słońce.",
+          goodLuck: "Powodzenia, obrońco! 🍃", footer: "Samodzielny plik HTML · Działa offline · Fanowska, nieoficjalna koncepcja",
+          switchLabel: "Zmień język", switchButton: "English", lane: "Aleja", field: "pole",
+          sun: "Zbierz 25 słońca", durability: "Wytrzymałość",
+          occupied: "To pole jest już zajęte!", win: "Wygrana! Ogródek uratowany! 🌿",
+          lose: "Koniec gry! Zombie przedarły się! 🧟", paused: "Gra wstrzymana"
+        },
+        en: {
+          title: "PVZ 2 GARDENLESS fan — game", subtitle: "The defense begins where the garden ends.",
+          badge: "FAN-MADE PROTOTYPE", introTitle: "Survive the zombie attack!",
+          introText: "Collect sunlight, plant defenders, and protect every lane.",
+          game: "Gardenless game", plants: "Choose a plant", shooter: "Peashooter",
+          wall: "Wall-nut defender", sunflower: "Sunflower", pause: "⏸ Pause",
+          resume: "▶ Resume", restart: "↻ Restart", wave: "Zombie wave",
+          helpTitle: "How to play:", help: "choose a plant and click a tile. Click ☀️ to collect sunlight.",
+          goodLuck: "Good luck, defender! 🍃", footer: "Standalone HTML · Works offline · Unofficial fan concept",
+          switchLabel: "Change language", switchButton: "Polski", lane: "Lane", field: "tile",
+          sun: "Collect 25 sunlight", durability: "Durability",
+          occupied: "That tile is already occupied!", win: "You win! The garden is safe! 🌿",
+          lose: "Game over! The zombies broke through! 🧟", paused: "Game paused"
+        }
+      };
+      let language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "pl";
+      const translate = key => copy[language][key];
       const rows = 5, cols = 9, board = document.querySelector("#board");
       const sunLabel = document.querySelector("#sun-count"), status = document.querySelector("#status");
       const pauseButton = document.querySelector("#pause"), progress = document.querySelector("#progress");
       const waveLabel = document.querySelector("#wave-label");
       const plants = { shooter: { icon: "🌱", cost: 100, hp: 1 }, wall: { icon: "🥔", cost: 50, hp: 6 }, sun: { icon: "🌻", cost: 50, hp: 1 } };
       let cells = [], placed = new Map(), zombies = [], shots = [], suns = [], selected = "shooter";
-      let sunlight = 150, paused = false, ended = false, spawned = 0, nextId = 1, timers = [];
+      let sunlight = 150, paused = false, ended = false, spawned = 0, nextId = 1, timers = [], finalResult = null;
 
       function setStatus(message) { status.textContent = message; status.hidden = !message; }
+      function applyLanguage() {
+        document.documentElement.lang = language;
+        document.title = translate("title");
+        document.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = translate(node.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(node => { node.setAttribute("aria-label", translate(node.dataset.i18nAria)); });
+        const toggle = document.querySelector("#language-toggle");
+        toggle.textContent = translate("switchButton");
+        toggle.setAttribute("aria-label", translate("switchLabel"));
+        pauseButton.textContent = translate(paused ? "resume" : "pause");
+        if (paused) setStatus(translate("paused"));
+        if (finalResult) setStatus(translate(finalResult));
+      }
       function drawSun() { sunLabel.textContent = sunlight; document.querySelectorAll(".seed").forEach(button => button.disabled = sunlight < plants[button.dataset.plant].cost); }
       function makeBoard() {
         board.replaceChildren(); cells = [];
         for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
           const cell = document.createElement("div"); cell.className = "cell"; cell.dataset.row = row; cell.dataset.col = col;
-          cell.setAttribute("aria-label", `Aleja ${row + 1}, pole ${col + 1}`);
+          cell.setAttribute("aria-label", `${translate("lane")} ${row + 1}, ${translate("field")} ${col + 1}`);
           cell.addEventListener("click", () => plantAt(row, col));
           board.append(cell); cells.push(cell);
         }
@@ -140,11 +189,11 @@
       function plantAt(row, col) {
         if (paused || ended) return;
         const key = `${row}:${col}`, plant = plants[selected];
-        if (placed.has(key)) { setStatus("To pole jest już zajęte!"); window.setTimeout(() => setStatus(""), 1000); return; }
+        if (placed.has(key)) { setStatus(translate("occupied")); window.setTimeout(() => setStatus(""), 1000); return; }
         if (sunlight < plant.cost) return;
         sunlight -= plant.cost; drawSun();
         const node = document.createElement("span"); node.className = "entity"; node.textContent = plant.icon;
-        node.title = plant.hp > 1 ? `Wytrzymałość: ${plant.hp}` : "";
+        node.title = plant.hp > 1 ? `${translate("durability")}: ${plant.hp}` : "";
         cells[row * cols + col].append(node);
         placed.set(key, { row, col, type: selected, hp: plant.hp, node });
       }
@@ -168,7 +217,7 @@
       }
       function dropSun(row, col) {
         const sun = document.createElement("button"); sun.type = "button"; sun.className = "sun"; sun.textContent = "☀️";
-        sun.setAttribute("aria-label", "Zbierz 25 słońca"); cells[row * cols + col].append(sun);
+        sun.setAttribute("aria-label", translate("sun")); cells[row * cols + col].append(sun);
         const item = { node: sun, timer: window.setTimeout(() => { sun.remove(); suns = suns.filter(s => s.node !== sun); }, 7000) };
         sun.addEventListener("click", event => { event.stopPropagation(); if (paused || ended) return; window.clearTimeout(item.timer); sunlight += 25; drawSun(); sun.remove(); suns = suns.filter(s => s !== item); });
         suns.push(item);
@@ -196,14 +245,16 @@
         if (spawned === 12 && zombies.length === 0) finish(true);
       }
       function finish(won) {
-        ended = true; setStatus(won ? "Wygrana! Ogródek uratowany! 🌿" : "Koniec gry! Zombie przedarły się! 🧟");
+        ended = true;
+        finalResult = won ? "win" : "lose";
+        setStatus(translate(finalResult));
         pauseButton.disabled = true;
       }
       function reset() {
         timers.forEach(window.clearInterval); timers = [];
         placed.clear(); zombies = []; shots = []; suns.forEach(s => window.clearTimeout(s.timer)); suns = [];
-        sunlight = 150; paused = false; ended = false; spawned = 0; nextId = 1;
-        pauseButton.disabled = false; pauseButton.textContent = "⏸ Pauza"; progress.style.width = "0%"; waveLabel.textContent = "0 / 12"; setStatus(""); drawSun(); makeBoard();
+        sunlight = 150; paused = false; ended = false; spawned = 0; nextId = 1; finalResult = null;
+        pauseButton.disabled = false; pauseButton.textContent = translate("pause"); progress.style.width = "0%"; waveLabel.textContent = "0 / 12"; setStatus(""); drawSun(); makeBoard();
         timers.push(window.setInterval(spawnZombie, 5000), window.setInterval(tick, 850), window.setInterval(shoot, 1600), window.setInterval(() => { if (!paused && !ended) { sunlight += 25; drawSun(); } }, 8000));
       }
       document.querySelectorAll(".seed").forEach(button => button.addEventListener("click", () => {
@@ -211,9 +262,14 @@
       }));
       pauseButton.addEventListener("click", () => {
         if (ended) return;
-        paused = !paused; pauseButton.textContent = paused ? "▶ Wznów" : "⏸ Pauza"; setStatus(paused ? "Gra wstrzymana" : "");
+        paused = !paused; pauseButton.textContent = translate(paused ? "resume" : "pause"); setStatus(paused ? translate("paused") : "");
       });
       document.querySelector("#restart").addEventListener("click", reset);
+      document.querySelector("#language-toggle").addEventListener("click", () => {
+        language = language === "pl" ? "en" : "pl"; applyLanguage();
+        const url = new URL(location.href); url.searchParams.set("lang", language); history.replaceState(null, "", url);
+      });
+      applyLanguage();
       reset();
     })();
   </script>
